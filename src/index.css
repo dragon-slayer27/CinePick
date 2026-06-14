@@ -2,14 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --backdrop: #0d0b09;
+}
+
 body {
-  background-color: #020617;
-  color: white;
+  background-color: var(--backdrop);
+  color: #f5f1ea;
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial serif for headings + wordmark */
+.font-display {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
 }
 
 .mask-image-gradient {
   mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+/* Subtle film-grain so surfaces feel tactile, not flat-digital */
+.film-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Warm vignette to feel like a dim screening room */
+.room-vignette {
+  background:
+    radial-gradient(
+      120% 90% at 50% -10%,
+      rgba(245, 178, 92, 0.06),
+      transparent 60%
+    ),
+    var(--backdrop);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

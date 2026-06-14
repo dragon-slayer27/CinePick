@@ -1,7 +1,7 @@
 const GEMINI_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 const OMDB_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_KEY}`;
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`;
 
 export const fetchGeminiData = async (fullPrompt) => {
   if (!GEMINI_KEY) {
@@ -39,8 +39,8 @@ export const fetchOmdbDetails = async (title, year) => {
   try {
     const response = await fetch(
       `https://www.omdbapi.com/?t=${encodeURIComponent(
-        title
-      )}&y=${year}&apikey=${OMDB_KEY}&plot=short`
+        title,
+      )}&y=${year}&apikey=${OMDB_KEY}&plot=short`,
     );
     return await response.json();
   } catch (err) {
